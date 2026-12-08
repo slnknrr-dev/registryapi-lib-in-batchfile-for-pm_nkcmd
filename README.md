@@ -6,10 +6,10 @@
 | name | registry |
 | version | 0.1.0 |
 | category | system |
-| builds | js |
+| builds | js ps |
 | abi | 1 |
 
-Reads and writes registry values and prints only the data: no `reg query` headers to strip, no localized words, one line per string of a `REG_MULTI_SZ`. A package for [nkcmd](https://github.com/slnknrr-dev/nkcmd-cli-in-batchfile), the command set for Windows in one batch file: it does nothing on its own, run it through `nkcmd`. Build: JScript.
+Reads and writes registry values and prints only the data: no `reg query` headers to strip, no localized words, one line per string of a `REG_MULTI_SZ`. A package for [nkcmd](https://github.com/slnknrr-dev/nkcmd-cli-in-batchfile), the command set for Windows in one batch file: it does nothing on its own, run it through `nkcmd`. Builds: JScript, PowerShell. nkcmd runs the build with more features first (`nkcmd pm ls` shows them); a command that build lacks goes to the other one, and `NKCMD_HOST=js` or `NKCMD_HOST=ps` puts that build first.
 
 ## Install
 
@@ -38,7 +38,7 @@ for /f "delims=" %%v in ('nkcmd registry get "HKCU\Control Panel\International" 
 
 `REG_BINARY` is printed as hex, `REG_DWORD` as an unsigned decimal number. `REG_EXPAND_SZ` is printed with its variables expanded. `del` of a key with subkeys needs `--recurse`. `set` and `del` return the number of failures; writing to `HKLM` needs an elevated prompt (`FAIL ... ACCESS_DENIED`).
 
-From another batch file, call it with `call nkcmd registry ...`. `for /f` reads the output but loses the errorlevel; read the errorlevel from a direct `call`. An errorlevel below zero is an error of nkcmd or of the call: -1 bad arguments, -5 not supported by this build or this Windows.
+From another batch file, call it with `call nkcmd registry ...`. `for /f` reads the output but loses the errorlevel; read the errorlevel from a direct `call`. An errorlevel below zero is an error of nkcmd or of the call: -1 bad arguments, -5 not supported by this Windows.
 
 ## Build and test
 

@@ -13,6 +13,18 @@
 @call :rc 0 "build"
 @call "%N%" pm add "%~dp0..\dist\registry.nkpkg" >NUL
 @call :rc 0 "pm add"
+@rem every check runs once per build: NKCMD_HOST puts that build first, and a command it lacks (-9) still reaches the other
+@for %%H in (js ps) do @call :suite %%H
+@set "NKCMD_HOST="
+@echo # %CHECKS% checks, %FAILS% failed
+@rmdir /s /q "%T%" 2>NUL
+@endlocal&@exit /b %FAILS%
+
+:suite
+@set "NKCMD_HOST=%~1"
+@echo # build: %~1
+@call "%N%" pm ls >"%T%\o.txt"
+@call :has "+%~1 " "the %~1 build is installed"
 @call "%N%" registry --help >"%T%\o.txt"
 @call :rc 0 "--help"
 @call :first "registry - registry values without reg.exe output" "--help: first line"
@@ -62,9 +74,7 @@
 @call "%N%" registry get NOPE\x >NUL 2>NUL
 @call :rc -1 "a bad root: -1"
 
-@echo # %CHECKS% checks, %FAILS% failed
-@rmdir /s /q "%T%" 2>NUL
-@endlocal&@exit /b %FAILS%
+@goto :eof
 
 :rc
 @set "GOT=%ERRORLEVEL%"
@@ -88,10 +98,10 @@
 
 :ok
 @set /a "CHECKS+=1"
-@echo ok %CHECKS% - %~1
+@echo ok %CHECKS% - [%NKCMD_HOST%] %~1
 @goto :eof
 
 :fail
 @set /a "CHECKS+=1, FAILS+=1"
-@echo not ok %CHECKS% - %~1
+@echo not ok %CHECKS% - [%NKCMD_HOST%] %~1
 @goto :eof
