@@ -2,7 +2,7 @@
 @rem Works on a temporary copy of nkcmd.cmd with its own LOCALAPPDATA.
 @setlocal
 @set "NK=%NKCMD%"
-@if not defined NK set "NK=%~dp0..\..\..\nkcmd-cli-in-batchfile\main\nkcmd.cmd"
+@if not defined NK set "NK=%~dp0..\..\..\nkcmd-cli-in-batchfile-for-sysadmin\main\nkcmd.cmd"
 @set "T=%TEMP%\registry-test-%RANDOM%%RANDOM%"
 @mkdir "%T%\lad"
 @set "LOCALAPPDATA=%T%\lad"
